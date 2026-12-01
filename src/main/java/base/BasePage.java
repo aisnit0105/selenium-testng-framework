@@ -1,6 +1,7 @@
 package base;
+
 import java.time.Duration;
-import org.openqa.selenium.By;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
@@ -11,8 +12,8 @@ public class BasePage {
 	protected WebDriver driver;
 	protected WebDriverWait wait;
 
-public BasePage(WebDriver driver) {
-	this.driver=driver;
+public BasePage() {
+	this.driver=DriverManager.getDriver();
 	this.wait=new WebDriverWait(driver,Duration.ofSeconds(10));
 	PageFactory.initElements( driver,this);
 }

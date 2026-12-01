@@ -23,7 +23,7 @@ public class LoginTest extends BaseTest {
         System.out.println("Current url: " + getDriver().getCurrentUrl());
        
 
-        Assert.assertFalse(getDriver().getCurrentUrl().contains("bank"),
+        Assert.assertTrue(getDriver().getCurrentUrl().contains("bank"),
                 "Still on the login page, so login failed");
     }
 @Test(dataProvider="invalidLoginData",dataProviderClass=LoginData.class)
@@ -40,10 +40,10 @@ public void closealert() {
 Assert.assertFalse(loginPage.isAlertClosed(),"Alerts is not dismissed");
 	
 }
-@Test
-public void alertTextt() {
+@Test(dataProvider="excelLoginData",dataProviderClass=LoginData.class)
+public void alertTextt(String user,String pass){
 	LoginPage loginPage = new LoginPage(getDriver());
-	loginPage.login("Govardh", "Siwarya");
+	loginPage.login("user", "pass");
 	String actualMessage=loginPage.alerttext();
 	Assert.assertTrue(actualMessage.contains("enter"),"Error message is not dispalyed");
 	
