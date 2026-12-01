@@ -37,7 +37,7 @@ public void closealert() {
 	LoginPage loginPage = new LoginPage(getDriver());
 	loginPage.login("Govardh", "Siwarya");
 	loginPage.dismisserrors();
-Assert.assertFalse(loginPage.isAlertClosed(),"Alerts is not dismissed");
+Assert.assertTrue(loginPage.isAlertClosed(),"Alerts is not dismissed");
 	
 }
 @Test(dataProvider="excelLoginData",dataProviderClass=LoginData.class)
